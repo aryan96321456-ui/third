@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: sans-serif; }
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: #1a0a2e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#app {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.page {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.page.show { display: flex; }
+
+/* ======= PAGE 1: DOOR ======= */
+#p1 {
+  background: linear-gradient(180deg, #1a0a2e, #2d1b4e);
+  cursor: pointer;
+  gap: 24px;
+}
+.door-frame {
+  width: 150px; height: 240px;
+  border: 5px solid #7a4010;
+  border-radius: 8px 8px 0 0;
+  background: #3d1a00;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 40px rgba(255,140,0,0.4);
+}
+.door-leaf {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #6b3010, #8a4020);
+  transform-origin: left center;
+  transition: transform 1s ease;
+  position: relative;
+}
+.door-leaf.open { transform: perspective(400px) rotateY(-78deg); }
+.d-win {
+  position: absolute; top: 30px; left: 50%; transform: translateX(-50%);
+  width: 50px; height: 58px;
+  border: 2px solid #a06020; border-radius: 4px;
+  background: rgba(255,220,80,0.2);
+}
+.d-knob {
+  position: absolute; right: 14px; top: 50%;
+  width: 14px; height: 14px;
+  background: #f0c040; border-radius: 50%;
+  transform: translateY(-50%);
+  box-shadow: 0 0 8px rgba(240,192,64,0.9);
+}
+.tap-txt {
+  color: rgba(255,220,150,0.9);
+  font-size: 18px;
+  letter-spacing: 2px;
+  animation: blink 1.8s infinite;
+}
+@keyframes blink { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* ======= PAGE 2: HIIII ======= */
+#p2 { background: linear-gradient(180deg, #1a0a2e, #2d1b4e); gap: 20px; }
+.hand { font-size: 90px; animation: wav 0.4s ease-in-out infinite alternate; display: inline-block; }
+@keyframes wav { from{transform:rotate(-28deg)} to{transform:rotate(28deg)} }
+.hi-txt { color: #ffd700; font-size: 58px; font-weight: 700; letter-spacing: 6px; }
+
+/* ======= PAGE 3: QUESTION ======= */
+#p3 {
+  background: linear-gradient(180deg, #0a1628, #0f2040);
+  gap: 32px; padding: 40px 28px; text-align: center;
+}
+.q-txt { color: #e8e8ff; font-size: 24px; font-weight: 600; line-height: 1.9; }
+.q-pink { color: #ff6b9d; }
+.q-sub { color: rgba(200,200,255,0.5); font-size: 15px; display: block; margin-top: 10px; font-weight: 400; }
+.btn-next {
+  background: linear-gradient(135deg, #ff6b9d, #cc3355);
+  color: white; border: none;
+  padding: 16px 48px; border-radius: 32px;
+  font-size: 18px; cursor: pointer; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255,80,130,0.5);
+}
+
+/* ======= PAGE 4: INSTAGRAM ======= */
+#p4 {
+  background: #f5f5f5;
+  justify-content: flex-start;
+  padding: 0;
+  min-height: 100vh;
+}
+.ig-head {
+  width: 100%; background: white;
+  border-bottom: 1px solid #ddd;
+  padding: 14px 18px;
+  display: flex; align-items: center; gap: 12px;
+  flex-shrink: 0;
+}
+.ig-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 16px; font-weight: 700;
+}
+.ig-name { font-size: 15px; font-weight: 700; color: #111; }
+.ig-body {
+  width: 100%;
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  flex: 1;
+}
+.mg { display: flex; flex-direction: column; gap: 4px; max-width: 80%; }
+.mg.right { align-self: flex-end; align-items: flex-end; }
+.mg.left  { align-self: flex-start; align-items: flex-start; }
+.mlabel { font-size: 11px; color: #999; padding: 0 6px; }
+.mb {
+  padding: 11px 16px;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.65;
+  word-break: break-word;
+  max-width: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.mb.show { opacity: 1; }
+.mg.right .mb { background: #0095f6; color: white; }
+.mg.left  .mb { background: white; color: #111; border: 1px solid #ddd; }
+
+/* ======= PAGE 5: SORRY ======= */
+#p5 {
+  background: linear-gradient(180deg, #0a0018, #1a0530);
+  gap: 28px;
+  padding: 40px 32px;
+  text-align: center;
+}
+.sorry-emoji { font-size: 70px; animation: pulse 1.5s infinite alternate; }
+@keyframes pulse { from{transform: scale(0.9)} to{transform: scale(1.1)} }
+.sorry-main {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.sorry-main span { color: #ff6b9d; }
+.sorry-sub {
+  color: rgba(255,255,255,0.55);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ======= PAGE 6: FORGIVE ======= */
+#p6 {
+  background: linear-gradient(180deg, #0d0d1f, #1a0f2e);
+  position: relative;
+  overflow: hidden;
+}
+.fq {
+  position: absolute;
+  top: 100px; left: 0; right: 0;
+  text-align: center;
+  color: #e0d8ff;
+  font-size: 28px;
+  font-weight: 700;
+  padding: 0 30px;
+  z-index: 5;
+}
+#btnYes {
+  position: absolute;
+  top: 250px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #a855f7, #7c3aed);
+  color: white; border: none;
+  padding: 20px 70px;
+  border-radius: 36px;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(160,80,250,0.6);
+  z-index: 30;
+  white-space: nowrap;
+}
+#btnNo {
+  position: absolute;
+  top: 370px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ff4455;
+  color: white;
+  border: none;
+  padding: 20px 70px;
+  border-radius: 36px;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(255,50,80,0.5);
+  z-index: 30;
+  white-space: nowrap;
+}
+
+/* ======= PAGE 7: THANKS ======= */
+#p7 {
+  background: linear-gradient(180deg, #090014, #1a0a2e);
+  gap: 24px; text-align: center; padding: 40px 24px;
+}
+.th-hearts { font-size: 48px; letter-spacing: 12px; }
+.th-main { color: #ffd700; font-size: 34px; font-weight: 700; line-height: 1.4; }
+.th-lady { color: #ff9de2; font-size: 26px; font-style: italic; }
+.btn-restart {
+  margin-top: 10px;
+  background: linear-gradient(135deg, #ff6b9d, #cc3355);
+  color: white; border: none;
+  padding: 16px 42px; border-radius: 32px;
+  font-size: 18px; cursor: pointer; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(255,80,130,0.5);
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- PAGE 1: DOOR -->
+  <div class="page show" id="p1" onclick="openDoor()">
+    <div class="door-frame">
+      <div class="door-leaf" id="dleaf">
+        <div class="d-win"></div>
+        <div class="d-knob"></div>
+      </div>
+    </div>
+    <div class="tap-txt">✨ tap to open ✨</div>
+  </div>
+
+  <!-- PAGE 2: HIIII -->
+  <div class="page" id="p2">
+    <div class="hand">✋</div>
+    <div class="hi-txt">Hiiii !</div>
+  </div>
+
+  <!-- PAGE 3: QUESTION -->
+  <div class="page" id="p3">
+    <div class="q-txt">
+      Do you know what happened<br>
+      <span class="q-pink">last night</span> ?
+      <span class="q-sub">click next to see 👇</span>
+    </div>
+    <button class="btn-next" onclick="goInsta()">Next →</button>
+  </div>
+
+  <!-- PAGE 4: INSTAGRAM MESSAGES -->
+  <div class="page" id="p4">
+    <div class="ig-head">
+      <div class="ig-av">M</div>
+      <div class="ig-name">Messages</div>
+    </div>
+    <div class="ig-body" id="igbody"></div>
+  </div>
+
+  <!-- PAGE 5: SORRY -->
+  <div class="page" id="p5">
+    <div class="sorry-emoji">💔</div>
+    <div class="sorry-main">
+      I am so <span>sorry</span>...<br>
+      I really mean it 🥺
+    </div>
+    <div class="sorry-sub">
+      I never wanted to hurt you.<br>
+      You mean more to me than words can say.
+    </div>
+  </div>
+
+  <!-- PAGE 6: FORGIVE -->
+  <div class="page" id="p6">
+    <div class="fq">Have you forgiven me? 🥺</div>
+    <button id="btnYes" onclick="goThanks()">Yes 💜</button>
+    <button id="btnNo" onclick="runAway()">No</button>
+  </div>
+
+  <!-- PAGE 7: THANKS -->
+  <div class="page" id="p7">
+    <div class="th-hearts">🤍 🤍 🤍</div>
+    <div class="th-main">Thank you so muchhh</div>
+    <div class="th-lady">ms lady hitler</div>
+    <div class="th-hearts">🤍 🤍 🤍</div>
+    <button class="btn-restart" onclick="restart()">🔁 Back to Start</button>
+  </div>
+
+</div>
+
+<script>
+  var doorDone = false;
+  var noInterval = null;
+
+  function go(id) {
+    var all = document.querySelectorAll('.page');
+    for (var i = 0; i < all.length; i++) all[i].classList.remove('show');
+    document.getElementById(id).classList.add('show');
+  }
+
+  function openDoor() {
+    if (doorDone) return;
+    doorDone = true;
+    document.getElementById('dleaf').classList.add('open');
+    setTimeout(function() {
+      go('p2');
+      setTimeout(function() { go('p3'); }, 3000);
+    }, 1000);
+  }
+
+  function goInsta() {
+    go('p4');
+    startMsgs();
+  }
+
+  var msgs = [
+    { side:'right', who:'Me',    txt:'I keep checking my phone\u2026' },
+    { side:'left',  who:'Mind',  txt:'Waiting for her message?' },
+    { side:'right', who:'Me',    txt:'Yeah\u2026' },
+    { side:'left',  who:'Heart', txt:"You miss her, don't you?" },
+    { side:'right', who:'Me',    txt:'More than I expected' },
+    { side:'left',  who:'Mind',  txt:'Then why hurt her?' },
+    { side:'right', who:'Me',    txt:"I don't even have a good answer for that\u2026" },
+    { side:'left',  who:'Heart', txt:'Then just be real with her' },
+    { side:'right', who:'Me',    txt:"I'm sorry. I miss talking to you, but more than that, I hate knowing I hurt you. I really didn't mean to." }
+  ];
+
+  function startMsgs() {
+    var box = document.getElementById('igbody');
+    box.innerHTML = '';
+
+    for (var i = 0; i < msgs.length; i++) {
+      var m = msgs[i];
+      var g = document.createElement('div');
+      g.className = 'mg ' + m.side;
+      var lbl = document.createElement('div');
+      lbl.className = 'mlabel';
+      lbl.textContent = m.who;
+      var b = document.createElement('div');
+      b.className = 'mb';
+      b.id = 'mb' + i;
+      b.textContent = m.txt;
+      g.appendChild(lbl);
+      g.appendChild(b);
+      box.appendChild(g);
+    }
+
+    function reveal(idx) {
+      if (idx >= msgs.length) {
+        setTimeout(function() {
+          go('p5');
+          setTimeout(function() {
+            go('p6');
+            setupNo();
+          }, 10000);
+        }, 1500);
+        return;
+      }
+      var el = document.getElementById('mb' + idx);
+      if (el) {
+        el.classList.add('show');
+        box.scrollTop = box.scrollHeight;
+      }
+      setTimeout(function() { reveal(idx + 1); }, 2200);
+    }
+
+    setTimeout(function() { reveal(0); }, 500);
+  }
+
+  function setupNo() {
+    runAway();
+    noInterval = setInterval(runAway, 900);
+  }
+
+  function runAway() {
+    var btn = document.getElementById('btnNo');
+    var page = document.getElementById('p6');
+    var pw = page.offsetWidth  || window.innerWidth;
+    var ph = page.offsetHeight || window.innerHeight;
+    var bw = btn.offsetWidth   || 200;
+    var bh = btn.offsetHeight  || 64;
+    var maxX = pw - bw - 10;
+    var maxY = ph - bh - 10;
+    if (maxX < 10) maxX = 10;
+    if (maxY < 10) maxY = 10;
+    var rx = Math.floor(Math.random() * maxX) + 5;
+    var ry = Math.floor(Math.random() * maxY) + 5;
+    btn.style.left      = rx + 'px';
+    btn.style.top       = ry + 'px';
+    btn.style.transform = 'none';
+  }
+
+  function goThanks() {
+    if (noInterval) clearInterval(noInterval);
+    go('p7');
+  }
+
+  function restart() {
+    if (noInterval) clearInterval(noInterval);
+    noInterval = null;
+    doorDone = false;
+    document.getElementById('dleaf').classList.remove('open');
+    document.getElementById('igbody').innerHTML = '';
+    var btn = document.getElementById('btnNo');
+    btn.style.left = '50%';
+    btn.style.top  = '370px';
+    btn.style.transform = 'translateX(-50%)';
+    go('p1');
+  }
+</script>
+</body>
+</html>
